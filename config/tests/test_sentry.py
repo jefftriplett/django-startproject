@@ -3,6 +3,7 @@ import importlib
 import io
 import logging
 import logging.config
+from typing import Any
 
 import sentry_sdk
 
@@ -64,7 +65,7 @@ def test_django_request_warning_reaches_console_handler(monkeypatch):
     console handler's output can be inspected.
     """
     stream = io.StringIO()
-    config = copy.deepcopy(settings_module.LOGGING)
+    config: dict[str, Any] = copy.deepcopy(settings_module.LOGGING)
     config["handlers"]["console"]["stream"] = stream
 
     logging.disable(logging.NOTSET)

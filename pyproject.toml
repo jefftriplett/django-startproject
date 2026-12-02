@@ -1,6 +1,7 @@
 [dependency-groups]
 dev = [
   "django-test-plus",
+  "django-types",
   "model-bakery",
   "pytest",
   "pytest-django"
@@ -97,6 +98,9 @@ per-file-ignores = {}
 # Enable Pyflakes `E` and `F` codes by default.
 select = ["E", "F"]
 unfixable = []
+
+[tool.ty]
+baseline = "ty-baseline.json"
 
 [tool.uv]
 package = false

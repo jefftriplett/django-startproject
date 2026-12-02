@@ -10,6 +10,11 @@ exclude: |
       static/.*
   )$
 
+ci:
+    # ty runs `uv check`, which needs network access and the project
+    # environment; pre-commit.ci has neither.
+    skip: [ty]
+
 repos:
 -   repo: https://github.com/pre-commit-ci/pre-commit-ci-config
     rev: v1.6.1
@@ -44,6 +49,14 @@ repos:
     -   id: ruff
         args: [--fix, --exit-non-zero-on-fix]
     -   id: ruff-format
+-   repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.0.0
+    hooks:
+    -   id: ty
+        # `uv check` takes no filenames, so this hook always checks the whole
+        # project. --isolated keeps it from creating or touching uv.lock/.venv;
+        # the uv-lock hook above owns the lockfile.
+        args: [--isolated]
 -   repo: https://github.com/docker-compose-linter/pre-commit-dclint
     rev: v3.1.0
     hooks:

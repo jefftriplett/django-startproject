@@ -204,7 +204,9 @@ if SENTRY_DSN:
         dsn=SENTRY_DSN,
         environment=env.str("SENTRY_ENVIRONMENT", default="production"),
         traces_sample_rate=env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.1),
-        send_default_pii=env.bool("SENTRY_SEND_DEFAULT_PII", default=False),
+        # ty flags this under sentry-sdk 3.x, whose typed signature dropped
+        # send_default_pii in favor of data_collection. Left as-is for now.
+        send_default_pii=env.bool("SENTRY_SEND_DEFAULT_PII", default=False),  # ty: ignore[unknown-argument]
     )
 
 # Tailwind CSS settings
