@@ -77,7 +77,11 @@ build *ARGS:
 
 # Run pre-commit hooks on all files
 @lint *ARGS:
-    uv --quiet tool run prek {{ ARGS }} --all-files
+    # The template repo's own pyproject.toml holds an unrendered project-name
+    # placeholder that uv cannot parse, so the ty hook cannot run there.
+    # Generated projects never match the grep and always run ty.
+    if grep -q 'project_name }}' pyproject.toml; then export SKIP="${SKIP:+$SKIP,}ty"; fi; \
+        uv --quiet tool run prek {{ ARGS }} --all-files
 
 # Update pre-commit hooks to latest versions
 @lint-autoupdate *ARGS:
