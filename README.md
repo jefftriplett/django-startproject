@@ -47,6 +47,7 @@ Sentry is off by default. Set these environment variables (e.g. in `.env`) to en
   - Standard hooks (check-added-large-files, check-case-conflict, check-json, check-merge-conflict, check-symlinks, check-toml, check-yaml, end-of-file-fixer, trailing-whitespace)
   - uv-lock (keep uv.lock in sync with pyproject.toml)
   - ruff (linting and formatting)
+  - ty (type checking; `ty-baseline.json` starts empty, `django-types` is a dev dependency)
   - dclint (Docker Compose linting)
   - pyupgrade (Python 3.14+)
   - django-upgrade (Django 5.0+)
