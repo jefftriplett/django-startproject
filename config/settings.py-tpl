@@ -34,6 +34,10 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
+# A login form submitted twice (e.g. 1Password autofill plus Enter) fails CSRF
+# the second time, because the first login rotated the token.
+CSRF_FAILURE_VIEW = "config.views.csrf_failure"
+
 # Application definition
 
 INSTALLED_APPS = [
