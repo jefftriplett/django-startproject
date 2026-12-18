@@ -16,7 +16,7 @@ dependencies = [
   "django-prodserver[gunicorn]",
   "django-q2",
   "django-tailwind-cli>=4.5.1",
-  "django<6.1",
+  "django<6.2",
   "environs[django]",
   "psycopg[binary]",
   "sentry-sdk",
